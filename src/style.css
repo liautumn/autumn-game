@@ -1,0 +1,503 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+#battle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.brush-toast {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 26;
+}
+
+/* Top-Center Team Battle START & Victory */
+#team-battle-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-btn {
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 11px 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.25);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.start-btn:hover {
+  background: #1f2937;
+  transform: translateY(-1px) scale(1.03);
+}
+
+.start-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.victory-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 14px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#victory-text {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+#victory-text.red {
+  color: #dc2626;
+}
+
+#victory-text.blue {
+  color: #2563eb;
+}
+
+#victory-text.draw {
+  color: #4b5563;
+}
+
+.victory-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.victory-action-btn {
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.victory-action-btn:hover {
+  background: #374151;
+}
+
+.victory-action-btn.secondary {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+.victory-action-btn.secondary:hover {
+  background: #e5e7eb;
+}
+
+/* Top-Right Circular Utility Buttons */
+#top-right-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 25;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.94);
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-btn:hover {
+  background: #f9fafb;
+  color: #111827;
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn.active {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+/* Help Popover */
+.help-popover {
+  position: absolute;
+  top: 66px;
+  right: 16px;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 13px 15px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  z-index: 30;
+  font-size: 12.5px;
+}
+
+.help-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+.help-close {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #374151;
+}
+
+/* Bottom-Left Unit Counter */
+.unit-counter {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  max-width: 195px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 8px 11px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  z-index: 20;
+  font-size: 12px;
+}
+
+.team-score-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 12px;
+}
+
+.red-count {
+  color: #dc2626;
+}
+
+.blue-count {
+  color: #2563eb;
+}
+
+.score-sep {
+  color: #d1d5db;
+}
+
+.counter-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.counter-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.counter-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.counter-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* Bottom-Center Palette */
+#palette-wrapper {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 22;
+  max-width: calc(100vw - 32px);
+}
+
+#palette-box {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 7px 10px 9px 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#palette-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b7280;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tab-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.tab-btn.active {
+  background: #111827;
+  color: #ffffff;
+}
+
+#palette-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.unit-card {
+  width: 68px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.unit-card:hover {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.unit-card.selected {
+  background: #f3f4f6;
+  border-color: #111827;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.unit-card canvas {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.unit-card-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 62px;
+}
+
+/* Bottom-Right Team Battle Switch */
+#bottom-right-hud {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 20;
+}
+
+.team-toggle-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+.team-toggle-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.team-toggle-card input {
+  display: none;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: #d1d5db;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.team-toggle-card input:checked + .toggle-switch {
+  background: #111827;
+}
+
+.team-toggle-card input:checked + .toggle-switch::after {
+  transform: translateX(18px);
+}
+
+@media (max-width: 900px) {
+  .unit-card {
+    width: 58px;
+  }
+  .unit-counter {
+    display: none;
+  }
+  #bottom-right-hud {
+    bottom: auto;
+    top: 66px;
+    right: 16px;
+  }
+}

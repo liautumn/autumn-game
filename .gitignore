@@ -1,0 +1,24 @@
+# 项目排除路径
+/dist/
+/node_modules/
+/node_modules/@types/estree/LICENSE
+/node_modules/@types/estree/README.md
+/node_modules/esbuild/
+/node_modules/esbuild/lib/main.js
+/node_modules/fdir/dist/index.cjs
+/node_modules/fdir/dist/index.mjs
+/node_modules/fdir/LICENSE
+/node_modules/fdir/README.md
+/node_modules/fsevents/
+/node_modules/nanoid/
+/node_modules/nanoid/non-secure/index.cjs
+/node_modules/nanoid/non-secure/index.js
+/node_modules/picocolors/
+/node_modules/postcss/
+/node_modules/rollup/
+/node_modules/source-map-js/
+/node_modules/tinyglobby/dist/index.cjs
+/node_modules/tinyglobby/dist/index.mjs
+/node_modules/tinyglobby/LICENSE
+/node_modules/tinyglobby/README.md
+/node_modules/vite/

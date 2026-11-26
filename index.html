@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Battle Draw</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="battle-canvas"></canvas>
+
+      <!-- Subtle paused indicator (only visible when paused) -->
+      <div id="paused-badge" class="status-badge hidden">PAUSED</div>
+
+      <!-- Subtle transient brush size toast when resizing -->
+      <div id="brush-toast" class="brush-toast hidden">Brush: 28px</div>
+
+      <!-- Top-Center Team Battle START / Victory Overlay -->
+      <div id="team-battle-banner" class="hidden">
+        <button id="start-battle-btn" class="start-btn">START</button>
+        <div id="victory-panel" class="victory-panel hidden">
+          <span id="victory-text">RED TEAM WINS!</span>
+          <div class="victory-actions">
+            <button id="rematch-btn" class="victory-action-btn">Rematch</button>
+            <button id="new-battle-btn" class="victory-action-btn secondary">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right Circular Utility Buttons (Clear, Pause, Mute, Help) -->
+      <div id="top-right-hud">
+        <button id="btn-clear" class="icon-btn" title="Clear (C)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 5l-7 7" />
+            <path d="M10.5 11.5L5 17c-.8.8-.8 2 0 2.8l.2.2c.8.8 2 .8 2.8 0l5.5-5.5" />
+            <path d="M12.5 9.5l2 2" />
+            <path d="M4 20h16" />
+          </svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Resume (Space)">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" rx="1.2" />
+            <rect x="14" y="5" width="4" height="14" rx="1.2" />
+          </svg>
+          <svg id="icon-play" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z" />
+          </svg>
+        </button>
+        <button id="btn-mute" class="icon-btn" title="Mute / Unmute (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <line x1="21" y1="9" x2="15" y2="15" />
+            <line x1="15" y1="9" x2="21" y2="15" />
+          </svg>
+        </button>
+        <button id="btn-help" class="icon-btn" title="Controls (?)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.1-2.3 3.4" />
+            <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Help Popover -->
+      <div id="help-popover" class="help-popover hidden">
+        <div class="help-header">
+          <span>Battle Draw Controls</span>
+          <button id="help-close" class="help-close">&times;</button>
+        </div>
+        <ul class="help-list">
+          <li><strong>Left-click &amp; drag</strong>: Draw units or terrain</li>
+          <li><strong>Right-click &amp; drag</strong>: Erase</li>
+          <li><strong>Scroll wheel</strong> (or <code>[</code> / <code>]</code>): Resize brush</li>
+          <li><strong>Tab</strong>: Toggle unit menu</li>
+          <li><strong>Space</strong>: Pause / Resume</li>
+          <li><strong>C</strong>: Clear &nbsp;|&nbsp; <strong>M</strong>: Mute</li>
+        </ul>
+      </div>
+
+      <!-- Bottom-Left Live Unit Counter -->
+      <div id="unit-counter" class="unit-counter hidden">
+        <div id="team-score-bar" class="team-score-bar hidden">
+          <span class="red-count">Red <strong id="red-total">0</strong></span>
+          <span class="score-sep">/</span>
+          <span class="blue-count">Blue <strong id="blue-total">0</strong></span>
+        </div>
+        <div id="counter-items" class="counter-items"></div>
+      </div>
+
+      <!-- Bottom-Center Unit & Terrain Palette -->
+      <div id="palette-wrapper">
+        <div id="palette-box">
+          <div id="palette-tabs">
+            <button class="tab-btn active" data-tab="army">Army</button>
+            <button class="tab-btn" data-tab="animals">Animals</button>
+            <button class="tab-btn" data-tab="mythical">Mythical</button>
+            <button class="tab-btn" data-tab="terrain">Terrain</button>
+          </div>
+          <div id="palette-grid"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Team Battle Toggle -->
+      <div id="bottom-right-hud">
+        <label class="team-toggle-card">
+          <span class="team-toggle-label">Team battle</span>
+          <input id="team-battle-toggle" type="checkbox" />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
